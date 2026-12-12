@@ -1,0 +1,118 @@
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-ink font-sans text-[17px] leading-[1.6] text-silver/80;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-silver;
+    line-height: 1.2;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ink;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] px-6 py-3 text-center text-sm font-semibold uppercase tracking-[0.12em] text-ink;
+    background-image: linear-gradient(135deg, #b88a3e 0%, #e8c987 50%, #b88a3e 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    background-position: 100% 0%;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -8px rgba(213, 173, 98, 0.45);
+  }
+
+  .btn-outline {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] border border-gold px-6 py-3 text-center text-sm font-semibold uppercase tracking-[0.12em] text-gold transition-colors duration-200 hover:bg-gold/10;
+  }
+
+  .gold-text {
+    background-image: linear-gradient(120deg, #b88a3e 0%, #e8c987 45%, #b88a3e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .card-gold {
+    @apply rounded-[4px] border border-gold/20 bg-graphite transition-colors duration-300 hover:border-gold/50;
+  }
+
+  .link-underline {
+    @apply transition-colors duration-200 hover:text-gold;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fade-in 0.9s ease-out both;
+  }
+
+  .fade-in-delay {
+    animation: fade-in 0.9s ease-out 0.15s both;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
